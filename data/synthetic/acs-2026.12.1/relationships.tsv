@@ -1,0 +1,2 @@
+id	effectiveTime	active	moduleId	sourceId	typeId	destinationId	relationshipGroup	characteristicType	source_passage_id
+REL-0004	20261218	0	ctkg-module-acs	CTKG-ACS-0030	CTKG-ACS-0300	CTKG-ACS-0001	0	stated	passage:northmere-acs-chest-pain#acs-overview

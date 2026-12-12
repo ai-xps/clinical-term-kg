@@ -1,0 +1,73 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ctkg: <https://clinical-term-kg.local/id/synthetic-acs/> .
+@prefix onto: <https://clinical-term-kg.local/ontology/synthetic-acs#> .
+@prefix shape: <https://clinical-term-kg.local/shapes/> .
+
+#################################################################
+# Concept shape — closed required fields
+#################################################################
+
+shape:ConceptShape a sh:NodeShape ;
+    sh:targetClass onto:ClinicalConcept ;
+    sh:property [
+        sh:path onto:localCode ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^CTKG-ACS-[0-9]{4}$" ;
+        sh:message "localCode must match CTKG-ACS-NNNN" ;
+    ] ;
+    sh:property [
+        sh:path onto:definitionStatus ;
+        sh:datatype xsd:string ;
+        sh:in ( "primitive" "sufficiently_defined" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path onto:active ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path onto:moduleId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:hasValue "ctkg-module-acs" ;
+    ] ;
+    sh:property [
+        sh:path onto:effectiveTime ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-9]{8}$" ;
+    ] ;
+    sh:property [
+        sh:path onto:preferredTerm ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+#################################################################
+# Post-coordinated chest-pain expression shape (test suite)
+# Requires laterality when the expression is marked post-coordinated.
+#################################################################
+
+shape:PostCoordinatedChestPainShape a sh:NodeShape ;
+    sh:targetSubjectsOf onto:hasSeverity ;
+    sh:property [
+        sh:path onto:hasLaterality ;
+        sh:minCount 1 ;
+        sh:message "Post-coordinated chest-pain expressions with severity require laterality (closed shape)." ;
+    ] ;
+    sh:property [
+        sh:path onto:hasSeverity ;
+        sh:minCount 1 ;
+    ] .

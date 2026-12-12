@@ -1,0 +1,3 @@
+id	effectiveTime	active	moduleId	conceptId	languageCode	type	term	caseSignificance
+DESC-0300	20261218	0	ctkg-module-acs	CTKG-ACS-0030	en-GB	fsn	Acute coronary syndrome (duplicate teaching concept) (disorder)	caseInsensitive
+DESC-0301	20261218	0	ctkg-module-acs	CTKG-ACS-0030	en-GB	synonym	Acute coronary syndrome (duplicate teaching concept)	caseInsensitive

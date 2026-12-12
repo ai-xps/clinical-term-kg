@@ -1,0 +1,5 @@
+{
+  "expression": "CTKG-ACS-0010 : CTKG-ACS-0304 = CTKG-ACS-0112",
+  "expected_concept_ids": ["CTKG-ACS-0010"],
+  "status": "bounded_ecl_executed_in_tests_not_public_api"
+}

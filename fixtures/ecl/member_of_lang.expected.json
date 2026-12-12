@@ -1,0 +1,6 @@
+{
+  "expression": "^ ctkg-lang-en-gb",
+  "note": "Returns concept ids with preferred or acceptable active descriptions.",
+  "must_include": ["CTKG-ACS-0002", "CTKG-ACS-0010"],
+  "status": "bounded_ecl_executed_in_tests_not_public_api"
+}

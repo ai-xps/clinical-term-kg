@@ -1,0 +1,7 @@
+services:
+  clinical-term-kg:
+    build: .
+    ports:
+      - "8001:8000"
+    environment:
+      - CTKG_SAFETY_BANNER=1

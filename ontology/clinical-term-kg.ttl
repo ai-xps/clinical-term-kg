@@ -1,0 +1,437 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ctkg: <https://clinical-term-kg.local/id/synthetic-acs/> .
+@prefix onto: <https://clinical-term-kg.local/ontology/synthetic-acs#> .
+
+<https://clinical-term-kg.local/ontology/synthetic-acs> a owl:Ontology ;
+    owl:versionIRI <https://clinical-term-kg.local/ontology/synthetic-acs/2026.12.0> ;
+    rdfs:label "Clinical Term KG — synthetic ACS" ;
+    rdfs:comment "Teaching ontology. Not clinically validated. No SNOMED CT content." .
+
+#################################################################
+# Top classes (mutually disjoint Finding vs Disorder)
+#################################################################
+
+onto:ClinicalConcept a owl:Class ;
+    rdfs:label "Clinical concept" .
+
+onto:Finding a owl:Class ;
+    rdfs:subClassOf onto:ClinicalConcept ;
+    rdfs:label "Finding" .
+
+onto:Disorder a owl:Class ;
+    rdfs:subClassOf onto:ClinicalConcept ;
+    rdfs:label "Disorder" .
+
+onto:Observable a owl:Class ;
+    rdfs:subClassOf onto:ClinicalConcept ;
+    rdfs:label "Observable entity" .
+
+onto:QualifierValue a owl:Class ;
+    rdfs:subClassOf onto:ClinicalConcept ;
+    rdfs:label "Qualifier value" .
+
+onto:BodyStructure a owl:Class ;
+    rdfs:subClassOf onto:ClinicalConcept ;
+    rdfs:label "Body structure" .
+
+onto:MorphologicAbnormality a owl:Class ;
+    rdfs:subClassOf onto:ClinicalConcept ;
+    rdfs:label "Morphologic abnormality" .
+
+onto:Finding owl:disjointWith onto:Disorder .
+
+#################################################################
+# Object properties (domain / range)
+#################################################################
+
+onto:isA a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range onto:ClinicalConcept ;
+    rdfs:label "is a" .
+
+onto:findingSite a owl:ObjectProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range onto:BodyStructure ;
+    rdfs:label "finding site" .
+
+onto:associatedMorphology a owl:ObjectProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range onto:MorphologicAbnormality ;
+    rdfs:label "associated morphology" .
+
+onto:clinicalCourse a owl:ObjectProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range onto:QualifierValue ;
+    rdfs:label "clinical course" .
+
+onto:hasSeverity a owl:ObjectProperty ;
+    rdfs:domain onto:Finding ;
+    rdfs:range onto:QualifierValue ;
+    rdfs:label "has severity" .
+
+onto:hasLaterality a owl:ObjectProperty ;
+    rdfs:domain onto:Finding ;
+    rdfs:range onto:QualifierValue ;
+    rdfs:label "has laterality" .
+
+onto:hasNegation a owl:ObjectProperty ;
+    rdfs:domain onto:Finding ;
+    rdfs:range onto:QualifierValue ;
+    rdfs:label "has negation" .
+
+onto:hasTemporality a owl:ObjectProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range onto:QualifierValue ;
+    rdfs:label "has temporality" .
+
+onto:hasCertainty a owl:ObjectProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range onto:QualifierValue ;
+    rdfs:label "has certainty" .
+
+onto:replacedBy a owl:ObjectProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range onto:ClinicalConcept ;
+    rdfs:label "replaced by" .
+
+#################################################################
+# Data properties
+#################################################################
+
+onto:localCode a owl:DatatypeProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range xsd:string ;
+    rdfs:label "local code" .
+
+onto:definitionStatus a owl:DatatypeProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range xsd:string ;
+    rdfs:label "definition status" .
+
+onto:active a owl:DatatypeProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "active" .
+
+onto:moduleId a owl:DatatypeProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range xsd:string ;
+    rdfs:label "module id" .
+
+onto:effectiveTime a owl:DatatypeProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range xsd:string ;
+    rdfs:label "effective time" .
+
+onto:preferredTerm a owl:DatatypeProperty ;
+    rdfs:domain onto:ClinicalConcept ;
+    rdfs:range xsd:string ;
+    rdfs:label "preferred term" .
+
+#################################################################
+# Body structures and morphologies
+#################################################################
+
+ctkg:heart-structure a onto:BodyStructure ;
+    onto:localCode "CTKG-ACS-0200" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Heart structure" ;
+    rdfs:label "Heart structure" .
+
+ctkg:myocardium a onto:BodyStructure ;
+    onto:localCode "CTKG-ACS-0201" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Myocardium" ;
+    onto:isA ctkg:heart-structure ;
+    rdfs:label "Myocardium" .
+
+ctkg:infarction-morphology a onto:MorphologicAbnormality ;
+    onto:localCode "CTKG-ACS-0210" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Infarction" ;
+    rdfs:label "Infarction" .
+
+ctkg:st-elevation a onto:MorphologicAbnormality ;
+    onto:localCode "CTKG-ACS-0211" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "ST segment elevation" ;
+    rdfs:label "ST segment elevation" .
+
+#################################################################
+# Qualifier values
+#################################################################
+
+ctkg:negation-absent a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0100" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Absent" ;
+    rdfs:label "Absent" .
+
+ctkg:negation-present a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0101" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Present" ;
+    rdfs:label "Present" .
+
+ctkg:severity-mild a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0110" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Mild" ;
+    rdfs:label "Mild" .
+
+ctkg:severity-moderate a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0111" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Moderate" ;
+    rdfs:label "Moderate" .
+
+ctkg:severity-severe a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0112" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Severe" ;
+    rdfs:label "Severe" .
+
+ctkg:laterality-left a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0120" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Left" ;
+    rdfs:label "Left" .
+
+ctkg:laterality-right a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0121" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Right" ;
+    rdfs:label "Right" .
+
+ctkg:laterality-bilateral a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0122" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Bilateral" ;
+    rdfs:label "Bilateral" .
+
+ctkg:temporality-current a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0130" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Current" ;
+    rdfs:label "Current" .
+
+ctkg:temporality-historical a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0131" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Historical" ;
+    rdfs:label "Historical" .
+
+ctkg:certainty-confirmed a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0140" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Confirmed" ;
+    rdfs:label "Confirmed" .
+
+ctkg:certainty-suspected a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0141" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Suspected" ;
+    rdfs:label "Suspected" .
+
+ctkg:course-acute a onto:QualifierValue ;
+    onto:localCode "CTKG-ACS-0220" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Acute" ;
+    rdfs:label "Acute" .
+
+#################################################################
+# Findings (primitive)
+#################################################################
+
+ctkg:chest-pain a onto:Finding ;
+    onto:localCode "CTKG-ACS-0010" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Chest pain" ;
+    rdfs:label "Chest pain" .
+
+ctkg:radiation-to-arm a onto:Finding ;
+    onto:localCode "CTKG-ACS-0011" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Radiation of pain to arm" ;
+    rdfs:label "Radiation of pain to arm" .
+
+ctkg:dyspnoea a onto:Finding ;
+    onto:localCode "CTKG-ACS-0012" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Dyspnoea" ;
+    rdfs:label "Dyspnoea" .
+
+ctkg:diaphoresis a onto:Finding ;
+    onto:localCode "CTKG-ACS-0013" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Diaphoresis" ;
+    rdfs:label "Diaphoresis" .
+
+#################################################################
+# Observables
+#################################################################
+
+ctkg:electrocardiogram a onto:Observable ;
+    onto:localCode "CTKG-ACS-0020" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Electrocardiogram" ;
+    rdfs:label "Electrocardiogram" .
+
+ctkg:troponin a onto:Observable ;
+    onto:localCode "CTKG-ACS-0021" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Troponin" ;
+    rdfs:label "Troponin" .
+
+#################################################################
+# Disorders — ACS hierarchy; STEMI sufficiently defined
+#################################################################
+
+ctkg:acute-coronary-syndrome a onto:Disorder ;
+    onto:localCode "CTKG-ACS-0001" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Acute coronary syndrome" ;
+    rdfs:label "Acute coronary syndrome" .
+
+ctkg:myocardial-infarction a onto:Disorder ;
+    onto:localCode "CTKG-ACS-0005" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Myocardial infarction" ;
+    onto:isA ctkg:acute-coronary-syndrome ;
+    rdfs:label "Myocardial infarction" .
+
+# STEMI: sufficiently defined — necessary and sufficient conditions.
+# Stated: morphology infarction, site myocardium, course acute, ST elevation.
+# The IS_A to ACS / MI is inferred by the checker (CQ04 / CQ12), not stated here.
+ctkg:stemi a onto:Disorder ;
+    onto:localCode "CTKG-ACS-0002" ;
+    onto:definitionStatus "sufficiently_defined" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "ST elevation myocardial infarction" ;
+    onto:associatedMorphology ctkg:infarction-morphology ;
+    onto:associatedMorphology ctkg:st-elevation ;
+    onto:findingSite ctkg:myocardium ;
+    onto:clinicalCourse ctkg:course-acute ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            onto:Disorder
+            [ a owl:Restriction ; owl:onProperty onto:associatedMorphology ; owl:someValuesFrom ctkg:infarction-morphology ]
+            [ a owl:Restriction ; owl:onProperty onto:associatedMorphology ; owl:someValuesFrom ctkg:st-elevation ]
+            [ a owl:Restriction ; owl:onProperty onto:findingSite ; owl:someValuesFrom ctkg:myocardium ]
+            [ a owl:Restriction ; owl:onProperty onto:clinicalCourse ; owl:someValuesFrom ctkg:course-acute ]
+        )
+    ] ;
+    rdfs:label "ST elevation myocardial infarction" .
+
+ctkg:nstemi a onto:Disorder ;
+    onto:localCode "CTKG-ACS-0003" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Non-ST elevation myocardial infarction" ;
+    onto:isA ctkg:myocardial-infarction ;
+    rdfs:label "Non-ST elevation myocardial infarction" .
+
+ctkg:unstable-angina a onto:Disorder ;
+    onto:localCode "CTKG-ACS-0004" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Unstable angina" ;
+    onto:isA ctkg:acute-coronary-syndrome ;
+    rdfs:label "Unstable angina" .
+
+# Duplicate concept inactivated in 2026.12.1 (stated active in 2026.12.0 ontology baseline).
+ctkg:acs-duplicate a onto:Disorder ;
+    onto:localCode "CTKG-ACS-0030" ;
+    onto:definitionStatus "primitive" ;
+    onto:active true ;
+    onto:moduleId "ctkg-module-acs" ;
+    onto:effectiveTime "20261211" ;
+    onto:preferredTerm "Acute coronary syndrome (duplicate teaching concept)" ;
+    onto:isA ctkg:acute-coronary-syndrome ;
+    rdfs:label "Acute coronary syndrome (duplicate teaching concept)" ;
+    rdfs:comment "Inactivated in synthetic-acs-2026.12.1 with REPLACED_BY acute-coronary-syndrome." .

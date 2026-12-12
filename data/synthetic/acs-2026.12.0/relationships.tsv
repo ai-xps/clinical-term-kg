@@ -1,0 +1,12 @@
+id	effectiveTime	active	moduleId	sourceId	typeId	destinationId	relationshipGroup	characteristicType	source_passage_id
+REL-0001	20261211	1	ctkg-module-acs	CTKG-ACS-0005	CTKG-ACS-0300	CTKG-ACS-0001	0	stated	passage:northmere-acs-chest-pain#acs-overview
+REL-0002	20261211	1	ctkg-module-acs	CTKG-ACS-0003	CTKG-ACS-0300	CTKG-ACS-0005	0	stated	passage:northmere-acs-chest-pain#acs-overview
+REL-0003	20261211	1	ctkg-module-acs	CTKG-ACS-0004	CTKG-ACS-0300	CTKG-ACS-0001	0	stated	passage:northmere-acs-chest-pain#acs-overview
+REL-0004	20261211	1	ctkg-module-acs	CTKG-ACS-0030	CTKG-ACS-0300	CTKG-ACS-0001	0	stated	passage:northmere-acs-chest-pain#acs-overview
+REL-0005	20261211	1	ctkg-module-acs	CTKG-ACS-0201	CTKG-ACS-0300	CTKG-ACS-0200	0	stated	passage:northmere-acs-chest-pain#acs-overview
+REL-0100	20261211	1	ctkg-module-acs	CTKG-ACS-0002	CTKG-ACS-0302	CTKG-ACS-0210	1	stated	passage:northmere-acs-chest-pain#stemi-definition
+REL-0101	20261211	1	ctkg-module-acs	CTKG-ACS-0002	CTKG-ACS-0302	CTKG-ACS-0211	1	stated	passage:northmere-acs-chest-pain#stemi-definition
+REL-0102	20261211	1	ctkg-module-acs	CTKG-ACS-0002	CTKG-ACS-0301	CTKG-ACS-0201	1	stated	passage:northmere-acs-chest-pain#stemi-definition
+REL-0103	20261211	1	ctkg-module-acs	CTKG-ACS-0002	CTKG-ACS-0303	CTKG-ACS-0220	1	stated	passage:northmere-acs-chest-pain#stemi-definition
+REL-0200	20261211	1	ctkg-module-acs	CTKG-ACS-0010	CTKG-ACS-0304	CTKG-ACS-0112	1	stated	passage:northmere-acs-chest-pain#chest-pain-qualifiers
+REL-0201	20261211	1	ctkg-module-acs	CTKG-ACS-0010	CTKG-ACS-0305	CTKG-ACS-0120	1	stated	passage:northmere-acs-chest-pain#chest-pain-qualifiers

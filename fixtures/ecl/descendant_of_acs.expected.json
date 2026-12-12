@@ -1,0 +1,12 @@
+{
+  "expression": "<< CTKG-ACS-0001",
+  "expected_concept_ids": [
+    "CTKG-ACS-0001",
+    "CTKG-ACS-0002",
+    "CTKG-ACS-0003",
+    "CTKG-ACS-0004",
+    "CTKG-ACS-0005"
+  ],
+  "excluded_concept_ids": ["CTKG-ACS-0010", "CTKG-ACS-0030"],
+  "status": "bounded_ecl_executed_in_tests_not_public_api"
+}

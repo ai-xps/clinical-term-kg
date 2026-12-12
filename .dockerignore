@@ -1,0 +1,11 @@
+.venv
+.git
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+artifacts
+.DS_Store
+*.egg-info
+.github
+docs/readings

@@ -1,0 +1,45 @@
+id	effectiveTime	active	moduleId	conceptId	languageCode	type	term	caseSignificance
+DESC-0001	20261211	1	ctkg-module-acs	CTKG-ACS-0001	en-GB	fsn	Acute coronary syndrome (disorder)	caseInsensitive
+DESC-0002	20261211	1	ctkg-module-acs	CTKG-ACS-0001	en-GB	synonym	Acute coronary syndrome	caseInsensitive
+DESC-0003	20261211	1	ctkg-module-acs	CTKG-ACS-0001	en-GB	synonym	ACS	entireTermCaseSensitive
+DESC-0004	20261211	1	ctkg-module-acs	CTKG-ACS-0001	en-GB	synonym	acute coronary synd.	caseInsensitive
+DESC-0010	20261211	1	ctkg-module-acs	CTKG-ACS-0002	en-GB	fsn	ST elevation myocardial infarction (disorder)	caseInsensitive
+DESC-0011	20261211	1	ctkg-module-acs	CTKG-ACS-0002	en-GB	synonym	ST elevation myocardial infarction	caseInsensitive
+DESC-0012	20261211	1	ctkg-module-acs	CTKG-ACS-0002	en-GB	synonym	STEMI	entireTermCaseSensitive
+DESC-0013	20261211	1	ctkg-module-acs	CTKG-ACS-0002	en-GB	synonym	heart attack STEMI slang	caseInsensitive
+DESC-0020	20261211	1	ctkg-module-acs	CTKG-ACS-0003	en-GB	fsn	Non-ST elevation myocardial infarction (disorder)	caseInsensitive
+DESC-0021	20261211	1	ctkg-module-acs	CTKG-ACS-0003	en-GB	synonym	Non-ST elevation myocardial infarction	caseInsensitive
+DESC-0022	20261211	1	ctkg-module-acs	CTKG-ACS-0003	en-GB	synonym	NSTEMI	entireTermCaseSensitive
+DESC-0030	20261211	1	ctkg-module-acs	CTKG-ACS-0004	en-GB	fsn	Unstable angina (disorder)	caseInsensitive
+DESC-0031	20261211	1	ctkg-module-acs	CTKG-ACS-0004	en-GB	synonym	Unstable angina	caseInsensitive
+DESC-0040	20261211	1	ctkg-module-acs	CTKG-ACS-0005	en-GB	fsn	Myocardial infarction (disorder)	caseInsensitive
+DESC-0041	20261211	1	ctkg-module-acs	CTKG-ACS-0005	en-GB	synonym	Myocardial infarction	caseInsensitive
+DESC-0042	20261211	1	ctkg-module-acs	CTKG-ACS-0005	en-GB	synonym	Heart attack	caseInsensitive
+DESC-0100	20261211	1	ctkg-module-acs	CTKG-ACS-0010	en-GB	fsn	Chest pain (finding)	caseInsensitive
+DESC-0101	20261211	1	ctkg-module-acs	CTKG-ACS-0010	en-GB	synonym	Chest pain	caseInsensitive
+DESC-0102	20261211	1	ctkg-module-acs	CTKG-ACS-0010	en-GB	synonym	Thoracic pain	caseInsensitive
+DESC-0103	20261211	1	ctkg-module-acs	CTKG-ACS-0010	en-GB	synonym	chest discomfort	caseInsensitive
+DESC-0110	20261211	1	ctkg-module-acs	CTKG-ACS-0011	en-GB	fsn	Radiation of pain to arm (finding)	caseInsensitive
+DESC-0111	20261211	1	ctkg-module-acs	CTKG-ACS-0011	en-GB	synonym	Radiation of pain to arm	caseInsensitive
+DESC-0120	20261211	1	ctkg-module-acs	CTKG-ACS-0012	en-GB	fsn	Dyspnoea (finding)	caseInsensitive
+DESC-0121	20261211	1	ctkg-module-acs	CTKG-ACS-0012	en-GB	synonym	Dyspnoea	caseInsensitive
+DESC-0122	20261211	1	ctkg-module-acs	CTKG-ACS-0012	en-GB	synonym	Shortness of breath	caseInsensitive
+DESC-0130	20261211	1	ctkg-module-acs	CTKG-ACS-0013	en-GB	fsn	Diaphoresis (finding)	caseInsensitive
+DESC-0131	20261211	1	ctkg-module-acs	CTKG-ACS-0013	en-GB	synonym	Diaphoresis	caseInsensitive
+DESC-0132	20261211	1	ctkg-module-acs	CTKG-ACS-0013	en-GB	synonym	Sweating	caseInsensitive
+DESC-0200	20261211	1	ctkg-module-acs	CTKG-ACS-0020	en-GB	fsn	Electrocardiogram (observable entity)	caseInsensitive
+DESC-0201	20261211	1	ctkg-module-acs	CTKG-ACS-0020	en-GB	synonym	Electrocardiogram	caseInsensitive
+DESC-0202	20261211	1	ctkg-module-acs	CTKG-ACS-0020	en-GB	synonym	ECG	entireTermCaseSensitive
+DESC-0210	20261211	1	ctkg-module-acs	CTKG-ACS-0021	en-GB	fsn	Troponin (observable entity)	caseInsensitive
+DESC-0211	20261211	1	ctkg-module-acs	CTKG-ACS-0021	en-GB	synonym	Troponin	caseInsensitive
+DESC-0300	20261211	1	ctkg-module-acs	CTKG-ACS-0030	en-GB	fsn	Acute coronary syndrome (duplicate teaching concept) (disorder)	caseInsensitive
+DESC-0301	20261211	1	ctkg-module-acs	CTKG-ACS-0030	en-GB	synonym	Acute coronary syndrome (duplicate teaching concept)	caseInsensitive
+DESC-1000	20261211	1	ctkg-module-acs	CTKG-ACS-0100	en-GB	synonym	Absent	caseInsensitive
+DESC-1001	20261211	1	ctkg-module-acs	CTKG-ACS-0101	en-GB	synonym	Present	caseInsensitive
+DESC-1112	20261211	1	ctkg-module-acs	CTKG-ACS-0112	en-GB	synonym	Severe	caseInsensitive
+DESC-1120	20261211	1	ctkg-module-acs	CTKG-ACS-0120	en-GB	synonym	Left	caseInsensitive
+DESC-1200	20261211	1	ctkg-module-acs	CTKG-ACS-0200	en-GB	synonym	Heart structure	caseInsensitive
+DESC-1201	20261211	1	ctkg-module-acs	CTKG-ACS-0201	en-GB	synonym	Myocardium	caseInsensitive
+DESC-1210	20261211	1	ctkg-module-acs	CTKG-ACS-0210	en-GB	synonym	Infarction	caseInsensitive
+DESC-1211	20261211	1	ctkg-module-acs	CTKG-ACS-0211	en-GB	synonym	ST segment elevation	caseInsensitive
+DESC-1220	20261211	1	ctkg-module-acs	CTKG-ACS-0220	en-GB	synonym	Acute	caseInsensitive

@@ -1,0 +1,15 @@
+{
+  "product": "synthetic-clinical-term-kg",
+  "release_id": "synthetic-acs-2026.12.1",
+  "version": "2026.12.1",
+  "kind": "delta",
+  "effective_time": "20261218",
+  "module_id": "ctkg-module-acs",
+  "licence": "CC0-1.0",
+  "status": "current",
+  "supersedes": "synthetic-acs-2026.12.0",
+  "base_snapshot": "synthetic-acs-2026.12.0",
+  "ontology_version_iri": "https://clinical-term-kg.local/ontology/synthetic-acs/2026.12.1",
+  "fhir_code_system": "https://clinical-term-kg.local/fhir/CodeSystem/synthetic-acs",
+  "description": "Delta: inactivates duplicate ACS teaching concept with REPLACED_BY. No new clinical scope."
+}

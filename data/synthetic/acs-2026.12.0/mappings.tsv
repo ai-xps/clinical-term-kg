@@ -1,0 +1,8 @@
+id	effectiveTime	active	moduleId	pathwayCode	conceptId	reviewer_confidence	state	role_id
+MAP-0001	20261211	1	ctkg-module-acs	PATH-ACS-STEMI	CTKG-ACS-0002	0.95	accepted	role:terminology-reviewer-1
+MAP-0002	20261211	1	ctkg-module-acs	PATH-ACS-NSTEMI	CTKG-ACS-0003	0.90	accepted	role:terminology-reviewer-1
+MAP-0003	20261211	1	ctkg-module-acs	PATH-ACS-UA	CTKG-ACS-0004	0.88	accepted	role:terminology-reviewer-1
+MAP-0004	20261211	1	ctkg-module-acs	PATH-CHEST-PAIN	CTKG-ACS-0010	0.92	accepted	role:terminology-reviewer-1
+MAP-0005	20261211	1	ctkg-module-acs	PATH-ACS-DUP	CTKG-ACS-0030	0.70	in_review	role:terminology-reviewer-1
+MAP-0006	20261211	1	ctkg-module-acs	PATH-ACS-OLD	CTKG-ACS-0001	0.40	draft	role:terminology-reviewer-1
+MAP-0007	20261211	1	ctkg-module-acs	PATH-MI-GENERIC	CTKG-ACS-0005	0.60	rejected	role:terminology-reviewer-1

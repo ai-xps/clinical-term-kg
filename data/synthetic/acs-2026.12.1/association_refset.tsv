@@ -1,0 +1,2 @@
+id	effectiveTime	active	moduleId	refsetId	referencedComponentId	targetComponentId	associationType
+ASSOC-0001	20261218	1	ctkg-module-acs	ctkg-hist-assoc	CTKG-ACS-0030	CTKG-ACS-0001	REPLACED_BY
