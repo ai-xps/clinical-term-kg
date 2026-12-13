@@ -32,7 +32,7 @@ Importer validates headers, rejects SNOMED-shaped identifiers, loads stated rela
 
 ## Distribution
 
-Local git repository. Not a public terminology service.
+The source is public at [clinical-term-kg](https://github.com/ai-xps/clinical-term-kg). This is not a hosted terminology service, and it is not for patient care.
 
 ## Maintenance
 
