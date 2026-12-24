@@ -15,7 +15,7 @@
 
 ## Out of scope
 
-- Licensed SNOMED CT content, SCTIDs, or `http://snomed.info/sct` URIs.
+- Licensed SNOMED CT content, SCTIDs, or `http://snomed.info/sct` URIs in this public tree. A local licensed copy, if present, stays outside the repository under ADR 0007.
 - Patient data, Patient FHIR resources, or identifiable clinical notes.
 - Causal `CAUSES` edges.
 - Procedure, substance, or organism axes.
