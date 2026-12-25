@@ -185,6 +185,17 @@ class Normaliser:
                     rule_id,
                     mapping_id=mapping.id,
                 )
+            if self._relationship_provenance_missing(concept.id):
+                return self._abstain(
+                    surface,
+                    rid,
+                    [concept.id],
+                    "mapping",
+                    AbstainReason.provenance_missing,
+                    rule_id,
+                    qualifiers,
+                    mapping_id=mapping.id,
+                )
             return self._match(
                 surface,
                 rid,
@@ -262,6 +273,16 @@ class Normaliser:
                 rule_id,
                 qualifiers,
             )
+        if self._relationship_provenance_missing(concept.id):
+            return self._abstain(
+                surface,
+                rid,
+                [concept.id],
+                "lexical",
+                AbstainReason.provenance_missing,
+                rule_id,
+                qualifiers,
+            )
 
         return self._match(
             surface,
@@ -273,6 +294,22 @@ class Normaliser:
             None,
             [c.concept_id for c in ranked[:5]],
         )
+
+    def _relationship_provenance_missing(self, concept_id: str) -> bool:
+        """Fail closed when a matched concept has graph edges without a passage.
+
+        Concepts with no active relationships keep the current lexical match.
+        Frozen HIP terminology labels include findings whose passage section is
+        still null; those rows are not rewritten here.
+        """
+        related = [
+            rel
+            for rel in self.release.relationships
+            if rel.active and (rel.source_id == concept_id or rel.destination_id == concept_id)
+        ]
+        if not related:
+            return False
+        return any(not rel.source_passage_id for rel in related)
 
     def _match(
         self,

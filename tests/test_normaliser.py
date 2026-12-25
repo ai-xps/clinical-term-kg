@@ -60,6 +60,36 @@ def test_cq10_unparsed_qualifier_abstains() -> None:
     assert result.abstain_reason == AbstainReason.qualifier_unparsed
 
 
+def test_cq10_missing_relationship_provenance_abstains() -> None:
+    root = repo_data_root()
+    release = apply_delta(import_snapshot(root / "acs-2026.12.0"), root / "acs-2026.12.1")
+    stripped = [
+        rel.model_copy(update={"source_passage_id": ""})
+        if rel.source_id == "CTKG-ACS-0010" or rel.destination_id == "CTKG-ACS-0010"
+        else rel
+        for rel in release.relationships
+    ]
+    broken = release.model_copy(update={"relationships": stripped})
+    result = Normaliser(broken).normalise("chest pain")
+    assert result.outcome == "abstained"
+    assert result.abstain_reason == AbstainReason.provenance_missing
+    assert result.coding is None
+
+
+def test_release_mismatch_abstains() -> None:
+    result = _current().normalise("STEMI", release_id="synthetic-acs-1999.01.0")
+    assert result.outcome == "abstained"
+    assert result.abstain_reason == AbstainReason.release_mismatch
+    assert result.coding is None
+
+
+def test_ambiguous_candidates_abstain_on_near_tie() -> None:
+    result = _current().normalise("pain")
+    assert result.outcome == "abstained"
+    assert result.abstain_reason == AbstainReason.ambiguous_candidates
+    assert result.coding is None
+
+
 def test_inactive_concept_not_returned_as_current_match() -> None:
     result = _current().normalise("Acute coronary syndrome (duplicate teaching concept)")
     # Inactive — should not match as current active concept.

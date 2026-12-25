@@ -28,6 +28,8 @@ uvicorn ctkg.api:app --host 127.0.0.1 --port 8001
 
 Closed API by default: `/health`, `/concepts`, `/concepts/{id}`, `POST /normalise`, `/releases/{id}`, `/mappings/accepted`. ECL and SPARQL stay off unless `CTKG_ENABLE_ECL` / `CTKG_ENABLE_SPARQL` are set. See [docs/THREAT_NOTE.md](docs/THREAT_NOTE.md) and [docs/SYSTEM.md](docs/SYSTEM.md).
 
+**Reviewing this project?** Start with the [10-minute portfolio review](docs/PORTFOLIO_REVIEW.md).
+
 ## What it does
 
 1. Imports an RF2-shaped synthetic snapshot and one inactivation delta.
