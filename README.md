@@ -3,6 +3,8 @@
 
 Portfolio context: see the [AI-XPS Portfolio Capability Map](https://github.com/ai-xps/ai-engineering-bridge/blob/main/PORTFOLIO_CAPABILITY_MAP.md) for this repository's role, related engineering capabilities, reviewer evidence and current claim boundaries.
 
+Expert Health Systems: this repository is the terminology authority for the synthetic ACS teaching slice. See [docs/expert-health-systems/README.md](docs/expert-health-systems/README.md).
+
 Synthetic acute-coronary-syndrome terminology authority for Segment 1 of the Healthcare Intelligence Platform.
 
 **Not clinically validated. Do not use for patient care. No SNOMED CT content. No patient data.**
